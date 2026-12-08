@@ -66,7 +66,7 @@ export default function CSectionInput({ section, onChange }) {
         value={section.radius ?? ""}
         onChange={(value) => onChange("radius", value)}
       />
-      <p className="text-[10px] text-slate-500">Inside radius. 0 = sharp corners.</p>
+      <p className="text-[13px] text-slate-500">Inside radius. 0 = sharp corners.</p>
     </div>
   );
 }

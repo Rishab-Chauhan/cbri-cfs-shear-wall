@@ -125,7 +125,7 @@ export default function SheathingParametersPanel({ parameters, onChange }) {
         <option value="single">Single side</option>
         <option value="double">Double side</option>
       </CompactSelect>
-      <p className="text-[10px] font-medium text-slate-500">
+      <p className="text-[13px] font-medium text-slate-500">
         {parameters.sheathingConfiguration === "double" ? "Side 1" : "Sheathing"}
       </p>
       <SideFields
@@ -135,7 +135,7 @@ export default function SheathingParametersPanel({ parameters, onChange }) {
       />
       {parameters.sheathingConfiguration === "double" ? (
         <>
-          <p className="pt-1 text-[10px] font-medium text-slate-500">Side 2</p>
+          <p className="pt-1 text-[13px] font-medium text-slate-500">Side 2</p>
           <SideFields
             prefix="2"
             parameters={parameters}

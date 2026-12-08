@@ -78,7 +78,7 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <h3 className="mb-1 text-[11px] font-semibold text-blue-900">
+      <h3 className="mb-1 text-[14px] font-semibold text-blue-900">
         Section Plot
       </h3>
       <div className="min-h-0 flex-1 border border-slate-300 bg-white">
@@ -104,7 +104,7 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
                 y={height - 8}
                 textAnchor="middle"
                 fill="#64748b"
-                fontSize="8"
+                fontSize="11"
               >
                 {tick}
               </text>
@@ -126,7 +126,7 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
                 y={toY(tick) + 3}
                 textAnchor="end"
                 fill="#64748b"
-                fontSize="8"
+                fontSize="11"
               >
                 {tick}
               </text>
@@ -223,7 +223,7 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
                   x={toX(x) + 6}
                   y={toY(y) - 6}
                   fill="#0f172a"
-                  fontSize="9"
+                  fontSize="12"
                   fontWeight="600"
                 >
                   {node.id}
@@ -232,14 +232,14 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
             );
           })}
 
-          <text x={width - 10} y={height - 6} textAnchor="end" fill="#64748b" fontSize="8">
+          <text x={width - 10} y={height - 6} textAnchor="end" fill="#64748b" fontSize="11">
             X (mm)
           </text>
           <text
             x={12}
             y={14}
             fill="#64748b"
-            fontSize="8"
+            fontSize="11"
           >
             Y (mm)
           </text>

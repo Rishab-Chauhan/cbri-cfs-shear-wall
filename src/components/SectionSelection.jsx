@@ -11,8 +11,8 @@ export default function SectionSelection({
 }) {
   return (
     <div className="grid h-full min-h-0 grid-cols-2 gap-2">
-      <div className="flex min-h-0 flex-col border border-slate-300 bg-white p-2">
-        <h3 className="mb-2 text-[11px] font-semibold text-blue-900">
+      <div className="flex min-h-0 flex-col overflow-auto border border-slate-300 bg-white p-2">
+        <h3 className="mb-2 text-[14px] font-semibold text-blue-900">
           Section Type
         </h3>
         <div className="mb-3 flex gap-1">

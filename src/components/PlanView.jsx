@@ -22,7 +22,7 @@ export default function PlanView({ parameters }) {
 
   if (!Number.isFinite(L) || L <= 0 || !Number.isFinite(H) || H <= 0) {
     return (
-      <div className="flex items-center justify-center py-1 text-[10px] text-slate-400">
+      <div className="flex items-center justify-center py-1 text-[13px] text-slate-400">
         Panel dimensions required.
       </div>
     );

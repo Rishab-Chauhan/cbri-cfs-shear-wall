@@ -58,7 +58,7 @@ export default function ScrewCoordinateTable({
 
   if (!screws.length || !cuData) {
     return (
-      <div className="flex h-full items-center justify-center p-4 text-[11px] text-slate-500">
+      <div className="flex h-full items-center justify-center p-4 text-[14px] text-slate-500">
         Coordinates appear after SW parameters are configured.
       </div>
     );
@@ -70,9 +70,9 @@ export default function ScrewCoordinateTable({
     <div className="flex h-full min-h-0 flex-col">
       {/* Scrollable table container */}
       <div className="min-h-0 flex-1 overflow-auto border-b border-slate-300">
-        <table className="w-full border-collapse text-right text-[11px] whitespace-nowrap font-mono">
+        <table className="w-full border-collapse text-right text-[14px] whitespace-nowrap font-mono">
           <thead className="sticky top-0 z-10 border-b border-slate-300 bg-slate-100 shadow-xs">
-            <tr className="text-[10px] font-semibold text-slate-700">
+            <tr className="text-[13px] font-semibold text-slate-700">
               <th className="border-r border-slate-200 px-2 py-1 text-center font-sans">
                 No.
               </th>
@@ -136,11 +136,11 @@ export default function ScrewCoordinateTable({
             <tr className="font-bold text-slate-900">
               <td
                 colSpan={5}
-                className="border-r border-slate-300 px-2 py-1.5 text-left font-sans text-[11px] font-bold tracking-wide text-blue-900 uppercase"
+                className="border-r border-slate-300 px-2 py-1.5 text-left font-sans text-[14px] font-bold tracking-wide text-blue-900 uppercase"
               >
                 TOTAL
               </td>
-              <td className="border-r border-slate-300 px-2 py-1.5 text-right font-mono text-[11px] font-bold text-blue-950">
+              <td className="border-r border-slate-300 px-2 py-1.5 text-right font-mono text-[14px] font-bold text-blue-950">
                 {formatVal(J, 2)}
               </td>
               <td
@@ -149,10 +149,10 @@ export default function ScrewCoordinateTable({
               >
                 —
               </td>
-              <td className="border-r border-slate-300 px-2 py-1.5 text-right font-mono text-[11px] font-bold text-blue-950">
+              <td className="border-r border-slate-300 px-2 py-1.5 text-right font-mono text-[14px] font-bold text-blue-950">
                 {formatVal(sumDi, 2)}
               </td>
-              <td className="px-2 py-1.5 text-right font-mono text-[11px] font-bold text-blue-950">
+              <td className="px-2 py-1.5 text-right font-mono text-[14px] font-bold text-blue-950">
                 {formatVal(M, 2)}
               </td>
             </tr>
@@ -161,7 +161,7 @@ export default function ScrewCoordinateTable({
       </div>
 
       {/* Summary calculation card below the table */}
-      <div className="shrink-0 bg-slate-50 px-3 py-2 text-[11px] border-t border-slate-200">
+      <div className="shrink-0 bg-slate-50 px-3 py-2 text-[14px] border-t border-slate-200">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-4 text-slate-700">
             <span>
@@ -189,7 +189,7 @@ export default function ScrewCoordinateTable({
             <span className="font-bold text-blue-950">
               M = 0.93 × Σdᵢ =
             </span>
-            <span className="font-mono text-[13px] font-bold text-blue-800">
+            <span className="font-mono text-[16px] font-bold text-blue-800">
               {formatVal(M, 2)}
             </span>
           </div>

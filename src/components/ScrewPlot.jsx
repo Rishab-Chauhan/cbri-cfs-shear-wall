@@ -21,7 +21,7 @@ export default function ScrewPlot({
 
   if (!Number.isFinite(L) || !Number.isFinite(H) || L <= 0 || H <= 0) {
     return (
-      <p className="text-[11px] text-slate-500">
+      <p className="text-[14px] text-slate-500">
         Panel dimensions are required to plot the screws.
       </p>
     );
@@ -89,7 +89,7 @@ export default function ScrewPlot({
             x={xToSvg(screw.x) + 4}
             y={yToSvg(screw.y) - 4}
             fill="#0f172a"
-            fontSize="7"
+            fontSize="10"
           >
             {screw.number}
           </text>
@@ -101,7 +101,7 @@ export default function ScrewPlot({
         y={bottom + 16}
         textAnchor="middle"
         fill="#334155"
-        fontSize="9"
+        fontSize="12"
       >
         L = {L} mm
       </text>
@@ -110,7 +110,7 @@ export default function ScrewPlot({
         y={(top + bottom) / 2}
         textAnchor="middle"
         fill="#334155"
-        fontSize="9"
+        fontSize="12"
         transform={`rotate(-90 ${left - 14} ${(top + bottom) / 2})`}
       >
         H = {H} mm

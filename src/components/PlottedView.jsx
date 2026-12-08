@@ -14,11 +14,11 @@ export default function PlottedView({
       <div className="flex shrink-0 items-center justify-between border border-slate-300 bg-white px-3 py-1.5 shadow-sm">
         <div className="flex items-center gap-4">
           <CompactButton onClick={onBack}>← Back to SW Parameters</CompactButton>
-          <span className="text-[12px] font-semibold tracking-wide text-blue-900 uppercase">
+          <span className="text-[15px] font-semibold tracking-wide text-blue-900 uppercase">
             Plotted View: Fastener Arrangement &amp; Calculations
           </span>
           {parameters ? (
-            <div className="hidden items-center gap-3 text-[11px] text-slate-600 sm:flex">
+            <div className="hidden items-center gap-3 text-[14px] text-slate-600 sm:flex">
               <span>
                 Panel:{" "}
                 <strong>
@@ -35,7 +35,7 @@ export default function PlottedView({
             </div>
           ) : null}
         </div>
-        <span className="text-[11px] font-medium text-slate-700">
+        <span className="text-[14px] font-medium text-slate-700">
           Total Screws:{" "}
           <strong className="text-blue-900">{screws.length}</strong>
         </span>
@@ -58,7 +58,7 @@ export default function PlottedView({
         {/* Right column: Screw Coordinates & J-Calculation Table (unchanged) */}
         <section className="flex min-h-0 flex-col border border-slate-300 bg-white">
           <header className="shrink-0 border-b border-slate-300 bg-slate-100 px-2 py-1">
-            <h2 className="text-[11px] font-semibold tracking-wide text-blue-900 uppercase">
+            <h2 className="text-[14px] font-semibold tracking-wide text-blue-900 uppercase">
               Screw Coordinates &amp; J-Calculation Table
             </h2>
           </header>

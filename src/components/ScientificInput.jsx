@@ -95,7 +95,7 @@ export default function ScientificInput({
 
   return (
     <label className="flex min-w-0 items-center gap-1.5">
-      <span className="w-[11.5rem] shrink-0 text-[11px] leading-tight text-slate-700">
+      <span className="w-[7.25rem] shrink-0 text-[14px] leading-tight text-slate-700">
         {label}
       </span>
       <input
@@ -107,9 +107,9 @@ export default function ScientificInput({
           setMantissa(e.target.value);
           updateValue(e.target.value, exponent);
         }}
-        className="h-6 min-w-0 flex-1 border border-slate-300 bg-white px-1.5 text-[11px] outline-none focus:border-blue-700 disabled:bg-slate-100"
+        className="h-8 min-w-0 flex-1 border border-slate-300 bg-white px-1.5 text-[14px] outline-none focus:border-blue-700 disabled:bg-slate-100"
       />
-      <span className="shrink-0 text-[10px] text-slate-600">×10</span>
+      <span className="shrink-0 text-[13px] text-slate-600">×10</span>
       <input
         type="number"
         step="1"
@@ -119,10 +119,10 @@ export default function ScientificInput({
           setExponent(e.target.value);
           updateValue(mantissa, e.target.value);
         }}
-        className="h-6 w-10 shrink-0 border border-slate-300 bg-white px-1 text-[11px] outline-none focus:border-blue-700 disabled:bg-slate-100"
+        className="h-8 w-12 shrink-0 border border-slate-300 bg-white px-1 text-[14px] outline-none focus:border-blue-700 disabled:bg-slate-100"
       />
       {unit ? (
-        <span className="w-8 shrink-0 text-[10px] text-slate-500">{unit}</span>
+        <span className="w-9 shrink-0 text-[13px] text-slate-500">{unit}</span>
       ) : (
         <span className="w-8 shrink-0" />
       )}

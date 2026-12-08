@@ -2,9 +2,9 @@ import { formatEngineering, formatNumber } from "../utils/formatNumber";
 
 function Item({ label, value, unit }) {
   return (
-    <span className="text-[11px] text-slate-700">
+    <span className="text-[15px] text-slate-700">
       {label} ={" "}
-      <span className="font-mono font-medium text-slate-900">
+      <span className="font-mono text-[15px] font-semibold text-slate-900">
         {value}
         {unit ? ` ${unit}` : ""}
       </span>
@@ -15,7 +15,7 @@ function Item({ label, value, unit }) {
 export default function FinalResults({ result, parameters, sectionResults, stale }) {
   if (result && !result.success) {
     return (
-      <section className="border border-red-300 bg-red-50 px-2 py-1.5 text-[11px] text-red-700">
+      <section className="border border-red-300 bg-red-50 px-2 py-1.5 text-[15px] text-red-700">
         {result.error}
       </section>
     );
@@ -23,7 +23,7 @@ export default function FinalResults({ result, parameters, sectionResults, stale
 
   if (!result) {
     return (
-      <section className="border border-slate-300 bg-white px-2 py-1.5 text-[11px] text-slate-500">
+      <section className="border border-slate-300 bg-white px-2 py-1.5 text-[15px] text-slate-500">
         Calculate to view final results.
       </section>
     );
@@ -38,17 +38,17 @@ export default function FinalResults({ result, parameters, sectionResults, stale
   return (
     <section className="border border-slate-300 bg-white">
       <header className="flex items-center justify-between border-b border-slate-300 bg-slate-100 px-2 py-1">
-        <h2 className="text-[11px] font-semibold tracking-wide text-blue-900 uppercase">
+        <h2 className="text-[15px] font-semibold tracking-wide text-blue-900 uppercase">
           Final Results
         </h2>
         {stale ? (
-          <span className="text-[10px] text-amber-700">
+          <span className="text-[13px] text-amber-700">
             Inputs changed — recalculate
           </span>
         ) : null}
       </header>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-0.5 px-2 py-1.5">
-        <div className="col-span-2 text-[12px] font-semibold text-blue-900">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-1 px-3 py-2">
+        <div className="col-span-2 text-[16px] font-semibold text-blue-900">
           Total Number of Screws: {totalScrews}
         </div>
         <Item label="Pr" value={formatNumber(Pr, 0)} unit="N" />
@@ -67,7 +67,7 @@ export default function FinalResults({ result, parameters, sectionResults, stale
           value={result.governingFailureMode}
         />
 
-        <div className="col-span-2 mt-1 border-t border-slate-200 pt-1 text-[10px] font-semibold uppercase text-slate-500">
+        <div className="col-span-2 mt-1 border-t border-slate-200 pt-1 text-[13px] font-semibold uppercase text-slate-500">
           Parameters
         </div>
         <Item label="Height" value={formatNumber(parameters.panelHeight, 0)} unit="mm" />
