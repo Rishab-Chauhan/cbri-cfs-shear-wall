@@ -11,8 +11,8 @@ export default function NodeTable({
     <div className="flex h-full min-h-0 flex-col">
       <div className="mb-1 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <h3 className="text-[14px] font-semibold text-blue-900">Nodes</h3>
-          <span className="text-[13px] text-slate-500 font-normal">(Centerline coordinates)</span>
+          <h3 className="text-[12px] font-semibold text-blue-900">Nodes</h3>
+          <span className="text-[11px] text-slate-500 font-normal">(Centerline coordinates)</span>
         </div>
         <div className="flex gap-1">
           <CompactButton onClick={onAddNode}>Add Node</CompactButton>
@@ -22,7 +22,7 @@ export default function NodeTable({
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-auto border border-slate-300 bg-white">
-        <table className="w-full border-collapse text-left text-[14px]">
+        <table className="w-full border-collapse text-left text-[12px]">
           <thead className="sticky top-0 bg-slate-100">
             <tr>
               <th className="border-b border-slate-300 px-1.5 py-0.5 font-semibold">
@@ -61,7 +61,7 @@ export default function NodeTable({
                       step="any"
                       value={node.x}
                       onChange={(e) => onChangeNode(node.id, "x", e.target.value)}
-                      className="h-7 w-full rounded border border-slate-300 bg-white px-1 text-[14px] text-slate-900 shadow-inner outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="h-7 w-full rounded border border-slate-300 bg-white px-1 text-[12px] text-slate-900 shadow-inner outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                     />
                   </td>
                   <td className="border-b border-slate-200 px-1 py-0.5">
@@ -70,7 +70,7 @@ export default function NodeTable({
                       step="any"
                       value={node.y}
                       onChange={(e) => onChangeNode(node.id, "y", e.target.value)}
-                      className="h-7 w-full rounded border border-slate-300 bg-white px-1 text-[14px] text-slate-900 shadow-inner outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="h-7 w-full rounded border border-slate-300 bg-white px-1 text-[12px] text-slate-900 shadow-inner outline-none transition-colors focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
                     />
                   </td>
                   <td className="border-b border-slate-200 px-1 py-0.5 text-center">

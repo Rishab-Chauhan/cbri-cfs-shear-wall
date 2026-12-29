@@ -37,7 +37,7 @@ export default function ShearWallParameters({
       <div className="flex shrink-0 items-center justify-between">
         <CompactButton onClick={onBack}>Back to Section</CompactButton>
         <div className="flex items-center gap-2">
-          {error ? <span className="text-[14px] text-red-700">{error}</span> : null}
+          {error ? <span className="text-[12px] text-red-700">{error}</span> : null}
           <CompactButton
             variant="primary"
             onClick={onCalculate}

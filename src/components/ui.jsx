@@ -9,7 +9,7 @@ export function CompactField({
 }) {
   return (
     <label className="flex min-w-0 items-center gap-1.5">
-      <span className="w-[7.25rem] shrink-0 text-[14px] leading-tight text-slate-700">
+      <span className="w-[7.25rem] shrink-0 text-[12px] leading-tight text-slate-700">
         {label}
       </span>
       <input
@@ -18,10 +18,10 @@ export function CompactField({
         disabled={disabled}
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value)}
-        className="h-8 min-w-0 flex-1 border border-slate-300 bg-white px-1.5 text-[14px] text-slate-900 outline-none focus:border-blue-700 disabled:bg-slate-100"
+        className="h-8 min-w-0 flex-1 border border-slate-300 bg-white px-1.5 text-[12px] text-slate-900 outline-none focus:border-blue-700 disabled:bg-slate-100"
       />
       {unit ? (
-        <span className="w-9 shrink-0 text-[13px] text-slate-500">{unit}</span>
+        <span className="w-9 shrink-0 text-[11px] text-slate-500">{unit}</span>
       ) : (
         <span className="w-9 shrink-0" />
       )}
@@ -32,13 +32,13 @@ export function CompactField({
 export function CompactSelect({ label, value, onChange, children }) {
   return (
     <label className="flex min-w-0 items-center gap-1.5">
-      <span className="w-[7.25rem] shrink-0 text-[14px] leading-tight text-slate-700">
+      <span className="w-[7.25rem] shrink-0 text-[12px] leading-tight text-slate-700">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-8 min-w-0 flex-1 border border-slate-300 bg-white px-1 text-[14px] text-slate-900 outline-none focus:border-blue-700"
+        className="h-8 min-w-0 flex-1 border border-slate-300 bg-white px-1 text-[12px] text-slate-900 outline-none focus:border-blue-700"
       >
         {children}
       </select>
@@ -54,7 +54,7 @@ export function Panel({ title, children, className = "" }) {
     >
       {title ? (
         <header className="shrink-0 border-b border-slate-300 bg-slate-100 px-2 py-1.5">
-          <h2 className="text-[14px] font-semibold tracking-wide text-blue-900 uppercase">
+          <h2 className="text-[12px] font-semibold tracking-wide text-blue-900 uppercase">
             {title}
           </h2>
         </header>
@@ -84,7 +84,7 @@ export function CompactButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`h-8 px-3 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-45 ${styles[variant] || styles.default}`}
+      className={`h-8 px-3 text-[12px] font-medium disabled:cursor-not-allowed disabled:opacity-45 ${styles[variant] || styles.default}`}
     >
       {children}
     </button>

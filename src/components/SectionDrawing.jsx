@@ -222,12 +222,12 @@ export default function SectionDrawing({ section, type = "C" }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <h3 className="mb-1 text-[14px] font-semibold text-blue-900">
+      <h3 className="mb-1 text-[12px] font-semibold text-blue-900">
         Section Drawing
       </h3>
       <div className="relative flex min-h-0 flex-1 items-center justify-center border border-slate-300 bg-white">
         {isRadiusTooLarge && (
-          <div className="absolute top-2 left-2 z-10 rounded bg-red-50 border border-red-200 px-2 py-0.5 text-[14px] font-semibold text-red-600">
+          <div className="absolute top-2 left-2 z-10 rounded bg-red-50 border border-red-200 px-2 py-0.5 text-[12px] font-semibold text-red-600">
             Radius too large
           </div>
         )}
@@ -259,7 +259,7 @@ export default function SectionDrawing({ section, type = "C" }) {
             y={bottom + 16}
             textAnchor="middle"
             fill="#334155"
-            fontSize="13"
+            fontSize="11"
             fontWeight="500"
           >
             {type === "I" ? `${(b * 2).toFixed(1)} mm` : `${b} mm`}
@@ -271,7 +271,7 @@ export default function SectionDrawing({ section, type = "C" }) {
             y={(top + bottom) / 2}
             textAnchor="middle"
             fill="#334155"
-            fontSize="13"
+            fontSize="11"
             fontWeight="500"
             transform={`rotate(-90 ${startX - 8} ${(top + bottom) / 2})`}
           >
@@ -280,7 +280,7 @@ export default function SectionDrawing({ section, type = "C" }) {
         </svg>
 
         {/* Thickness labels badge showing Web, Flange, Lip thicknesses, and Corner Radius */}
-        <div className="absolute top-2 right-2 flex flex-col gap-0.5 rounded border border-slate-200 bg-slate-50/90 px-2 py-1 text-[13px] text-slate-700 shadow-xs backdrop-blur-xs">
+        <div className="absolute top-2 right-2 flex flex-col gap-0.5 rounded border border-slate-200 bg-slate-50/90 px-2 py-1 text-[11px] text-slate-700 shadow-xs backdrop-blur-xs">
           <div>
             <span className="font-semibold text-slate-900">t_web:</span> {tw} mm
           </div>

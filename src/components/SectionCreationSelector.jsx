@@ -3,7 +3,7 @@ import { CompactButton } from "./ui";
 export default function SectionCreationSelector({ method, onChange }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[14px] font-medium text-slate-700">
+      <span className="text-[12px] font-medium text-slate-700">
         Section Creation Method
       </span>
       <div className="flex gap-1">

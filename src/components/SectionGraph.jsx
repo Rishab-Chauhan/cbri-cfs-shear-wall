@@ -96,7 +96,7 @@ export default function SectionGraph({ nodes = [], edges = [] }) {
 
   const width = 420;
   const height = 320;
-  const tickFontSize = 11;
+  const tickFontSize = 9;
   const maxYLabelWidth = yTicks.reduce(
     (maxW, tick) => Math.max(maxW, estimateTextWidth(tick, tickFontSize)),
     estimateTextWidth("0", tickFontSize)
