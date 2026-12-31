@@ -185,7 +185,7 @@ export default function SectionDrawing({ section, type = "C" }) {
   const scale = Math.min(availableWidth / totalWidth, availableHeight / h);
   const B = b * scale;
   const H = h * scale;
-  const C = c * scale;
+  const C = Math.max(c - tf, 0) * scale;
 
   const Tw = Math.max(tw * scale, 1.5);
   const Tf = Math.max(tf * scale, 1.5);
@@ -296,7 +296,7 @@ export default function SectionDrawing({ section, type = "C" }) {
           )}
           <div>
             <span className="font-semibold text-slate-900">R:</span>{" "}
-            {radius > 0 ? `${radius} mm` : "sharp"}
+            {radius > 0 ? `${Number(radius.toFixed(2))} mm` : "sharp"}
           </div>
         </div>
       </div>

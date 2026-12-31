@@ -5,68 +5,49 @@ export default function CSectionInput({ section, onChange }) {
   const flangeT = section.flangeThickness ?? section.thickness ?? "";
   const lipT = section.lipThickness ?? section.flangeThickness ?? section.thickness ?? "";
 
-  const handleWebThicknessChange = (value) => {
-    onChange("webThickness", value);
-  };
-
   const handleFlangeThicknessChange = (value) => {
     onChange("flangeThickness", value);
     onChange("thickness", value);
   };
 
-  const handleLipThicknessChange = (value) => {
-    onChange("lipThickness", value);
-  };
+  const fields = [
+    ["Web Length", "webLength", section.webLength],
+    ["Flange Width", "flangeWidth", section.flangeWidth],
+    ["Lip Length", "lipLength", section.lipLength],
+    ["Web Thickness", "webThickness", webT],
+    ["Flange Thickness", "flangeThickness", flangeT],
+    ["Lip Thickness", "lipThickness", lipT],
+  ];
 
   return (
     <div className="space-y-1.5">
-      <CompactField
-        label="Web Length"
-        unit="mm"
-        value={section.webLength}
-        onChange={(value) => onChange("webLength", value)}
-      />
-      <CompactField
-        label="Flange Width"
-        unit="mm"
-        value={section.flangeWidth}
-        onChange={(value) => onChange("flangeWidth", value)}
-      />
-      <CompactField
-        label="Lip Length"
-        unit="mm"
-        value={section.lipLength}
-        onChange={(value) => onChange("lipLength", value)}
-      />
-      <CompactField
-        label="Web Thickness"
-        unit="mm"
-        step="0.01"
-        value={webT}
-        onChange={handleWebThicknessChange}
-      />
-      <CompactField
-        label="Flange Thickness"
-        unit="mm"
-        step="0.01"
-        value={flangeT}
-        onChange={handleFlangeThicknessChange}
-      />
-      <CompactField
-        label="Lip Thickness"
-        unit="mm"
-        step="0.01"
-        value={lipT}
-        onChange={handleLipThicknessChange}
-      />
-      <CompactField
-        label="Corner Radius (R)"
-        unit="mm"
-        step="0.01"
-        value={section.radius ?? ""}
-        onChange={(value) => onChange("radius", value)}
-      />
-      <p className="text-[11px] text-slate-500">Inside radius. 0 = sharp corners.</p>
+      {fields.map(([label, key, value]) => (
+        <CompactField
+          key={key}
+          label={label}
+          unit="mm"
+          step="any"
+          value={value}
+          onChange={
+            key === "flangeThickness"
+              ? handleFlangeThicknessChange
+              : (next) => onChange(key, next)
+          }
+        />
+      ))}
+      <label className="flex items-center gap-2 text-[12px] text-slate-700">
+        <input
+          type="checkbox"
+          checked={Boolean(section.includeRadius)}
+          onChange={(e) => onChange("includeRadius", e.target.checked)}
+        />
+        Include corner radius (R = 1.5t)
+      </label>
+      <p className="text-[11px] text-slate-500">
+        {section.includeRadius
+          ? `Inside radius R = ${Number(Number(section.radius).toFixed(4))} mm`
+          : "Sharp corners"}
+      </p>
     </div>
   );
 }

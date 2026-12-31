@@ -8,30 +8,37 @@
  *   x = horizontal direction
  *   y = vertical direction
  *
+ * Edge screws are set in from the sheathing edges by EDGE_DISTANCE.
+ *
  * Units: mm
  */
+
+export const EDGE_DISTANCE = 12.7; // 0.5 in. Use 0 for screws on the panel edges.
 
 function nearestInteger(value) {
   return Math.floor(value + 0.5);
 }
 
+/** Round to the nearest integer (minimum 2), then up to even, so a mid point exists. */
+function evenDivisions(length, spacing) {
+  const n = Math.max(2, nearestInteger(length / spacing));
+  return n % 2 === 0 ? n : n + 1;
+}
+
 /**
- * Generate equally spaced positions from 0 to totalLength.
+ * Positions from start to end at the given spacing.
  * The final segment may be shorter than the specified spacing.
  */
-function createLinePositions(totalLength, spacing) {
-  const positions = [0];
-  let position = spacing;
+function createLinePositions(start, end, spacing) {
+  const positions = [start];
+  let position = start + spacing;
 
-  while (position < totalLength) {
+  while (position < end - 1e-9) {
     positions.push(position);
     position += spacing;
   }
 
-  if (positions[positions.length - 1] !== totalLength) {
-    positions.push(totalLength);
-  }
-
+  positions.push(end);
   return positions;
 }
 
@@ -43,112 +50,58 @@ function addScrew(locations, x, y, type, location) {
   );
 
   if (!exists) {
-    locations.push({
-      x,
-      y,
-      type,
-      location,
-    });
+    locations.push({ x, y, type, location });
   }
-}
-
-function toCenterOrigin(locations, panelLength, panelHeight) {
-  return locations.map((point) => ({
-    ...point,
-    x: point.x - panelLength / 2,
-    y: point.y - panelHeight / 2,
-  }));
 }
 
 /**
- * Thesis control specimen (test03.py).
+ * Control specimen.
  *
- * Perimeter screws at EDGE spacing (equalized).
- * One centered intermediate stud.
- * Field screws at FIELD spacing (equalized).
- * Origin at the wall centre.
+ * Corner screws at (e, e) from the panel corners.
+ * Top and bottom middle screws on the intermediate stud (x = 0), e from the edge.
+ * Remaining perimeter and field screws equalized between these.
  */
 function generateThesisControlLayout({
-  panelHeight,
-  panelLength,
+  panelHeight: H,
+  panelLength: L,
   perimeterSpacing,
   fieldSpacing,
+  edgeDistance: e,
 }) {
-  const L = panelLength;
-  const H = panelHeight;
+  const width = L - 2 * e;
+  const height = H - 2 * e;
 
-  let nx = Math.max(1, nearestInteger(L / perimeterSpacing));
-  let ny = Math.max(2, nearestInteger(H / perimeterSpacing));
+  const nx = evenDivisions(width, perimeterSpacing);
+  const ny = evenDivisions(height, perimeterSpacing);
+  const nField = evenDivisions(height, fieldSpacing);
 
-  if (ny % 2 !== 0) {
-    ny += 1;
-  }
+  const actualXSpacing = width / nx;
+  const actualYSpacing = height / ny;
+  const actualFieldSpacing = height / nField;
 
-  const actualXSpacing = L / nx;
-  const actualYSpacing = H / ny;
-
-  let nField = Math.max(2, nearestInteger(H / fieldSpacing));
-
-  if (nField % 2 !== 0) {
-    nField += 1;
-  }
-
-  const actualFieldSpacing = H / nField;
+  const xMax = width / 2;
+  const yMax = height / 2;
   const screws = [];
+  const add = (x, y, type, location) => screws.push({ x, y, type, location });
 
   for (let i = 0; i <= nx; i += 1) {
-    screws.push({
-      x: -L / 2 + i * actualXSpacing,
-      y: H / 2,
-      type: "perimeter",
-      location: "Top edge",
-    });
+    add(-xMax + i * actualXSpacing, yMax, "perimeter", "Top edge");
   }
 
   for (let j = 1; j < ny; j += 1) {
-    screws.push({
-      x: L / 2,
-      y: H / 2 - j * actualYSpacing,
-      type: "perimeter",
-      location: "Right edge",
-    });
+    add(xMax, yMax - j * actualYSpacing, "perimeter", "Right edge");
   }
 
   for (let i = nx; i >= 0; i -= 1) {
-    screws.push({
-      x: -L / 2 + i * actualXSpacing,
-      y: -H / 2,
-      type: "perimeter",
-      location: "Bottom edge",
-    });
+    add(-xMax + i * actualXSpacing, -yMax, "perimeter", "Bottom edge");
   }
 
   for (let j = ny - 1; j > 0; j -= 1) {
-    screws.push({
-      x: -L / 2,
-      y: -H / 2 + j * actualYSpacing,
-      type: "perimeter",
-      location: "Left edge",
-    });
+    add(-xMax, -yMax + j * actualYSpacing, "perimeter", "Left edge");
   }
 
   for (let k = 1; k < nField; k += 1) {
-    const y = -H / 2 + k * actualFieldSpacing;
-
-    if (Math.abs(y - H / 2) < 1e-9) {
-      continue;
-    }
-
-    if (Math.abs(y + H / 2) < 1e-9) {
-      continue;
-    }
-
-    screws.push({
-      x: 0.0,
-      y,
-      type: "field",
-      location: "Intermediate stud",
-    });
+    add(0, -yMax + k * actualFieldSpacing, "field", "Intermediate stud");
   }
 
   return {
@@ -166,168 +119,122 @@ function generateThesisControlLayout({
  * Intermediate bracing specimen.
  *
  * Generated in bottom-left origin, then converted to centre origin.
+ * Horizontal bracing rows stay at their member positions.
  */
 function generateIntermediateBracingLayout({
-  panelHeight,
-  panelLength,
+  panelHeight: H,
+  panelLength: L,
   perimeterSpacing,
   fieldSpacing,
   horizontalSpacing,
+  edgeDistance: e,
 }) {
   const locations = [];
+  const left = e;
+  const right = L - e;
+  const bottom = e;
+  const top = H - e;
 
-  const perimeterX = createLinePositions(panelLength, perimeterSpacing);
-  const perimeterY = createLinePositions(panelHeight, perimeterSpacing);
-
-  perimeterX.forEach((x) => {
-    addScrew(locations, x, 0, "perimeter", "Bottom edge");
-    addScrew(locations, x, panelHeight, "perimeter", "Top edge");
+  createLinePositions(left, right, perimeterSpacing).forEach((x) => {
+    addScrew(locations, x, bottom, "perimeter", "Bottom edge");
+    addScrew(locations, x, top, "perimeter", "Top edge");
   });
 
-  perimeterY.forEach((y) => {
-    addScrew(locations, 0, y, "perimeter", "Left edge");
-    addScrew(locations, panelLength, y, "perimeter", "Right edge");
+  createLinePositions(bottom, top, perimeterSpacing).forEach((y) => {
+    addScrew(locations, left, y, "perimeter", "Left edge");
+    addScrew(locations, right, y, "perimeter", "Right edge");
   });
 
-  const intermediateX = panelLength / 2;
-  const fieldY = createLinePositions(panelHeight, fieldSpacing);
-
-  fieldY.forEach((y) => {
-    addScrew(locations, intermediateX, y, "field", "Intermediate stud");
+  createLinePositions(bottom, top, fieldSpacing).forEach((y) => {
+    addScrew(locations, L / 2, y, "field", "Intermediate stud");
   });
 
-  const horizontalY = createLinePositions(panelHeight, horizontalSpacing);
-
-  horizontalY.forEach((y) => {
-    if (y === 0 || y === panelHeight) {
-      return;
-    }
-
-    const horizontalX = createLinePositions(panelLength, fieldSpacing);
-
-    horizontalX.forEach((x) => {
-      addScrew(locations, x, y, "horizontal-field", "Horizontal bracing");
+  createLinePositions(0, H, horizontalSpacing)
+    .filter((y) => y > bottom && y < top)
+    .forEach((y) => {
+      createLinePositions(left, right, fieldSpacing).forEach((x) => {
+        addScrew(locations, x, y, "horizontal-field", "Horizontal bracing");
+      });
     });
 
-    addScrew(locations, 0, y, "horizontal-field", "Horizontal bracing");
-    addScrew(locations, panelLength, y, "horizontal-field", "Horizontal bracing");
-  });
-
-  return toCenterOrigin(locations, panelLength, panelHeight);
+  return locations.map((point) => ({
+    ...point,
+    x: point.x - L / 2,
+    y: point.y - H / 2,
+  }));
 }
+
+const fail = (error) => ({ success: false, error });
+const isPositive = (value) => Number.isFinite(value) && value > 0;
 
 export function calculateScrewLayout(inputs) {
   const {
-    panelHeight,
-    panelLength,
     specimenType = "control",
-    perimeterSpacing,
-    fieldSpacing,
-    horizontalSpacing,
+    edgeDistance = EDGE_DISTANCE,
   } = inputs;
 
-  const h = Number(panelHeight);
-  const l = Number(panelLength);
+  const h = Number(inputs.panelHeight);
+  const l = Number(inputs.panelLength);
+  const perimeter = Number(inputs.perimeterSpacing);
+  const field = Number(inputs.fieldSpacing);
+  const horizontal = Number(inputs.horizontalSpacing);
+  const e = Number(edgeDistance);
 
-  if (!Number.isFinite(h) || h <= 0) {
-    return {
-      success: false,
-      error: "Panel height must be greater than zero.",
-    };
+  if (!isPositive(h)) return fail("Panel height must be greater than zero.");
+  if (!isPositive(l)) return fail("Panel length must be greater than zero.");
+  if (!isPositive(perimeter)) {
+    return fail("Perimeter screw spacing must be greater than zero.");
+  }
+  if (!isPositive(field)) {
+    return fail("Field/intermediate screw spacing must be greater than zero.");
+  }
+  if (!Number.isFinite(e) || e < 0 || 2 * e >= Math.min(h, l)) {
+    return fail("Panel is too small for the screw edge distance.");
   }
 
-  if (!Number.isFinite(l) || l <= 0) {
-    return {
-      success: false,
-      error: "Panel length must be greater than zero.",
-    };
-  }
+  const common = {
+    panelHeight: h,
+    panelLength: l,
+    perimeterSpacing: perimeter,
+    fieldSpacing: field,
+    edgeDistance: e,
+  };
 
-  const perimeter = Number(perimeterSpacing);
-  const field = Number(fieldSpacing);
-
-  if (!Number.isFinite(perimeter) || perimeter <= 0) {
-    return {
-      success: false,
-      error: "Perimeter screw spacing must be greater than zero.",
-    };
-  }
-
-  if (!Number.isFinite(field) || field <= 0) {
-    return {
-      success: false,
-      error: "Field/intermediate screw spacing must be greater than zero.",
-    };
-  }
+  let screws;
+  let details = {
+    nx: null,
+    ny: null,
+    nField: null,
+    actualXSpacing: null,
+    actualYSpacing: null,
+    actualFieldSpacing: null,
+  };
 
   if (specimenType === "control") {
-    const layout = generateThesisControlLayout({
-      panelHeight: h,
-      panelLength: l,
-      perimeterSpacing: perimeter,
-      fieldSpacing: field,
-    });
-
-    const screws = layout.screws.map((screw, index) => ({
-      ...screw,
-      number: index + 1,
-    }));
-
-    return {
-      success: true,
-      origin: "center",
-      specimenType,
-      totalScrews: screws.length,
-      screwLocations: screws,
-      nx: layout.nx,
-      ny: layout.ny,
-      nField: layout.nField,
-      actualXSpacing: layout.actualXSpacing,
-      actualYSpacing: layout.actualYSpacing,
-      actualFieldSpacing: layout.actualFieldSpacing,
-    };
-  }
-
-  if (specimenType === "intermediateBracing") {
-    const horizontal = Number(horizontalSpacing);
-
-    if (!Number.isFinite(horizontal) || horizontal <= 0) {
-      return {
-        success: false,
-        error: "Horizontal intermediate spacing must be greater than zero.",
-      };
+    const { screws: controlScrews, ...rest } = generateThesisControlLayout(common);
+    screws = controlScrews;
+    details = rest;
+  } else if (specimenType === "intermediateBracing") {
+    if (!isPositive(horizontal)) {
+      return fail("Horizontal intermediate spacing must be greater than zero.");
     }
-
-    const screwLocations = generateIntermediateBracingLayout({
-      panelHeight: h,
-      panelLength: l,
-      perimeterSpacing: perimeter,
-      fieldSpacing: field,
+    screws = generateIntermediateBracingLayout({
+      ...common,
       horizontalSpacing: horizontal,
     });
-
-    const numbered = screwLocations.map((screw, index) => ({
-      ...screw,
-      number: index + 1,
-    }));
-
-    return {
-      success: true,
-      origin: "center",
-      specimenType,
-      totalScrews: numbered.length,
-      screwLocations: numbered,
-      nx: null,
-      ny: null,
-      nField: null,
-      actualXSpacing: null,
-      actualYSpacing: null,
-      actualFieldSpacing: null,
-    };
+  } else {
+    return fail("Invalid specimen type.");
   }
 
+  const numbered = screws.map((screw, index) => ({ ...screw, number: index + 1 }));
+
   return {
-    success: false,
-    error: "Invalid specimen type.",
+    success: true,
+    origin: "center",
+    specimenType,
+    edgeDistance: e,
+    totalScrews: numbered.length,
+    screwLocations: numbered,
+    ...details,
   };
 }

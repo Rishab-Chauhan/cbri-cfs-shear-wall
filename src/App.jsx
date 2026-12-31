@@ -95,7 +95,12 @@ function App() {
   };
 
   const handleSectionFieldChange = (key, value) => {
-    setSection((previous) => ({ ...previous, [key]: value }));
+    setSection((previous) => {
+  const next = { ...previous, [key]: value };
+  const t = Number(next.flangeThickness ?? next.thickness);
+  next.radius = next.includeRadius ? 1.5 * t : 0;
+  return next;
+});
     invalidateSection();
   };
 

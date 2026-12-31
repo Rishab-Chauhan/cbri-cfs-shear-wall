@@ -35,7 +35,7 @@ export default function SectionResults({ results, error, stale }) {
           <>
             <Row
               label="Area (A)"
-              value={formatNumber(results.area, 2)}
+              value={formatNumber(results.area, 3)}
               unit="mm²"
             />
             <Row

@@ -1,1 +1,2 @@
-export { default } from "./SectionResults";
+import { buildCShapeElements } from "./cShape.js";
+export { buildCShapeElements };
